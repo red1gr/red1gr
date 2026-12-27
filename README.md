@@ -1,8 +1,4 @@
 <p align="center">
-  <img src="red1.svg" alt="RED1" width="240">
-</p>
-
-<p align="center">
   <img src="assets/about-v2.svg" alt="Redouan, software engineer, Casablanca, Morocco" width="100%">
 </p>
 
