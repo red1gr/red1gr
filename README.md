@@ -3,11 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/about.svg" alt="Redouan, software engineer from Casablanca, Morocco" width="100%">
-</p>
-
-<p align="center">
-  <img src="assets/stack.svg" alt="Languages: TypeScript, JavaScript, Python, C, Assembly 8086" width="100%">
+  <img src="assets/about.svg" alt="Redouan, software engineer, Casablanca, Morocco" width="100%">
 </p>
 
 <p align="center">
