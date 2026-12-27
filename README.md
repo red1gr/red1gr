@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://red1gr.dev/"><b>red1gr.dev</b></a> ·
-  <a href="https://discord.com/users/146007196617015296">Discord: @red1gr</a> ·
-  <a href="https://x.com/red1gr_dev">X: @red1gr_dev</a>
+  <a href="https://red1gr.dev/"><img src="assets/website.svg" alt="red1gr.dev" width="200"></a>
+  <a href="https://discord.com/users/146007196617015296"><img src="assets/discord.svg" alt="Discord @red1gr" width="200"></a>
+  <a href="https://x.com/red1gr_dev"><img src="assets/x.svg" alt="X @red1gr_dev" width="200"></a>
 </p>
