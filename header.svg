@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="100" viewBox="0 0 600 100" role="img" aria-label="Redouan, software engineer from Morocco">
+  <style>
+    .bg { fill: #f6f8fa; stroke: #d0d7de; }
+    .name { fill: #1f2328; font: 700 28px ui-monospace, Consolas, monospace; }
+    .sub { fill: #59636e; font: 15px ui-monospace, Consolas, monospace; }
+    .accent { fill: #cf222e; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #30363d; }
+      .name { fill: #f0f6fc; }
+      .sub { fill: #9198a1; }
+      .accent { fill: #ff7b72; }
+    }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="599" height="99" rx="10"/>
+  <rect class="accent" x="24" y="26" width="4" height="48" rx="2"/>
+  <text class="name" x="44" y="49">Redouan</text>
+  <text class="sub" x="44" y="73">Software Engineer · Morocco</text>
+</svg>
