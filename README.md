@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="https://media1.tenor.com/m/Mnct3fmGikYAAAAd/aizen-aizen-sosuke.gif" alt="Aizen GIF" width="360">
+</p>
+
+<p align="center">
   <img src="assets/about-v2.svg" alt="Redouan, software engineer, Casablanca, Morocco" width="100%">
 </p>
 
