@@ -155,7 +155,7 @@ async function videoCard() {
   });
 }
 
-// Black and white. The light version is the dark one inverted.
+// Black and white. White (the dark version inverted) is the default; ?theme=dark gives black.
 function monochrome(svg, light) {
   const base = { "#0d1117": 0, "#161b22": 13, "#30363d": 51 };
   return svg
@@ -189,7 +189,7 @@ export default {
     } catch {
       svg = card("SPOTIFY", "Status unavailable", "", null, false);
     }
-    const light = new URL(request.url).searchParams.get("theme") === "light";
+    const light = new URL(request.url).searchParams.get("theme") !== "dark";
     const out = combine(await banner.text(), svg, reposSection(await latestRepos(env)));
     return new Response(monochrome(out, light), {
       headers: {
