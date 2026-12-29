@@ -10,7 +10,6 @@ const cut = (s, n) => {
 };
 
 async function albumArt(url) {
-  // GitHub blocks external images inside an SVG, so the cover is embedded.
   try {
     const r = await fetch(url);
     if (!r.ok) return null;
@@ -28,7 +27,6 @@ const clock = (ms) => {
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 };
 
-// Moves from the current position to the end of the track.
 function progress(times) {
   const total = times ? times.end - times.start : 0;
   if (!(total > 0)) return "";
@@ -40,11 +38,9 @@ function progress(times) {
 <text x="800" y="102" text-anchor="end" font-size="12" fill="#b3b3b3">${clock(total)}</text>`;
 }
 
-// The 4 public repos with the latest push (forks and this profile repo are skipped).
 async function latestRepos(env) {
   try {
     const headers = { "user-agent": "red1gr-profile", accept: "application/vnd.github+json" };
-    // Optional secret: avoids GitHub's low limit for requests without a token.
     if (env?.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
     const r = await fetch("https://api.github.com/users/red1gr/repos?sort=pushed&per_page=30", {
       headers,
@@ -70,10 +66,8 @@ const ago = (date) => {
   return d < 730 ? "1 year ago" : `${Math.floor(d / 365)} years ago`;
 };
 
-// GitHub's language colors.
 const LANG = { JavaScript: "#f1e05a", TypeScript: "#3178c6", Python: "#3572A5", "C++": "#f34b7d", C: "#555555", Java: "#b07219", Go: "#00ADD8", Rust: "#dea584", HTML: "#e34c26", CSS: "#663399", Shell: "#89e051" };
 
-// Drawn above the social links.
 function reposSection(repos) {
   const boxes = (repos ?? []).map((r, i) => {
     const x = i % 2 ? 428 : 40;
@@ -91,7 +85,6 @@ ${boxes}${note}
 </g>`;
 }
 
-// Drawn under the banner, which is 260 px tall.
 function card(title, line1, line2, art, playing, times) {
   const cover = art
     ? `<clipPath id="cover"><rect x="40" y="28" width="68" height="68" rx="8"/></clipPath>
@@ -118,7 +111,6 @@ ${playing ? progress(times) : ""}
 }
 
 function combine(banner, section, repos) {
-  // Move the links row and the Spotify card down 170 px to make room for the repos.
   return banner
     .replace('<path d="M40 204H800"', '<g transform="translate(0,170)"><path d="M40 204H800"')
     .replace('height="260" viewBox="0 0 840 260"', 'height="550" viewBox="0 0 840 550"')
@@ -127,10 +119,8 @@ function combine(banner, section, repos) {
     .replace(/<\/svg>\s*$/, () => `${section}</g>${repos}</svg>`);
 }
 
-// Animated preview of a YouTube video: slow zoom and a pulsing play button.
 async function videoCard() {
   const base = `https://img.youtube.com/vi/${VIDEO_ID}`;
-  // Not every video has the HD thumbnail.
   const art = (await albumArt(`${base}/maxresdefault.jpg`)) || (await albumArt(`${base}/hqdefault.jpg`));
   if (!art) return new Response("Thumbnail unavailable", { status: 502 });
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="472" viewBox="0 0 840 472" role="img" aria-label="Watch the video on YouTube">
@@ -155,7 +145,6 @@ async function videoCard() {
   });
 }
 
-// Black and white. White (the dark version inverted) is the default; ?theme=dark gives black.
 function monochrome(svg, light) {
   const base = { "#0d1117": 0, "#161b22": 13, "#30363d": 51 };
   return svg
@@ -163,7 +152,6 @@ function monochrome(svg, light) {
       const full = hex.length === 3 ? [...hex].map((c) => c + c).join("") : hex;
       const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16));
       let v = base[`#${full.toLowerCase()}`] ?? Math.round(0.299 * r + 0.587 * g + 0.114 * b);
-      // Keep the darker star colors visible on black.
       if (attr !== "fill" && v > 51 && v < 140) v = 140;
       if (light) v = 255 - v;
       return `${attr}="#${v.toString(16).padStart(2, "0").repeat(3)}"`;
@@ -172,7 +160,6 @@ function monochrome(svg, light) {
     .replace(". Star in the colors of Morocco and Palestine", "");
 }
 
-// The banner is shown as pieces so that each one can have its own link: [x, y, width, height].
 const PARTS = {
   top: [0, 0, 840, 238],
   repo1: [0, 238, 420, 61],
@@ -195,7 +182,6 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/video") return videoCard();
-    // /repo/1 to /repo/4 open the repository shown in that box.
     const slot = url.pathname.match(/^\/repo\/([1-4])$/);
     if (slot) {
       const repo = (await latestRepos(env))?.[slot[1] - 1];
