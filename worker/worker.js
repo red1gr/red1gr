@@ -1,5 +1,5 @@
 const USER_ID = "146007196617015296";
-const BANNER = "https://raw.githubusercontent.com/red1gr/red1gr/main/assets/profile-v12.svg";
+const BANNER = "https://raw.githubusercontent.com/red1gr/red1gr/main/assets/profile-v13.svg";
 const VIDEO_ID = "GDEaBvnzSfs";
 const FONT = "-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif";
 
