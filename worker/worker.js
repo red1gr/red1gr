@@ -172,9 +172,38 @@ function monochrome(svg, light) {
     .replace(". Star in the colors of Morocco and Palestine", "");
 }
 
+// The banner is shown as pieces so that each one can have its own link: [x, y, width, height].
+const PARTS = {
+  top: [0, 0, 840, 238],
+  repo1: [0, 238, 420, 61],
+  repo2: [420, 238, 420, 61],
+  repo3: [0, 299, 420, 65],
+  repo4: [420, 299, 420, 65],
+  website: [0, 364, 300, 68],
+  discord: [300, 364, 300, 68],
+  x: [600, 364, 240, 68],
+  spotify: [0, 432, 840, 118],
+};
+
+const crop = (svg, part) => {
+  if (!Object.hasOwn(PARTS, part ?? "")) return svg;
+  const [x, y, w, h] = PARTS[part];
+  return svg.replace('width="840" height="550" viewBox="0 0 840 550"', `width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}"`);
+};
+
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname === "/video") return videoCard();
+    const url = new URL(request.url);
+    if (url.pathname === "/video") return videoCard();
+    // /repo/1 to /repo/4 open the repository shown in that box.
+    const slot = url.pathname.match(/^\/repo\/([1-4])$/);
+    if (slot) {
+      const repo = (await latestRepos(env))?.[slot[1] - 1];
+      return new Response(null, {
+        status: 302,
+        headers: { location: repo?.html_url ?? "https://github.com/red1gr?tab=repositories", "cache-control": "no-store" },
+      });
+    }
     const banner = await fetch(BANNER);
     if (!banner.ok) return new Response("Banner unavailable", { status: 502 });
     let svg;
@@ -189,9 +218,9 @@ export default {
     } catch {
       svg = card("SPOTIFY", "Status unavailable", "", null, false);
     }
-    const light = new URL(request.url).searchParams.get("theme") !== "dark";
+    const light = url.searchParams.get("theme") !== "dark";
     const out = combine(await banner.text(), svg, reposSection(await latestRepos(env)));
-    return new Response(monochrome(out, light), {
+    return new Response(crop(monochrome(out, light), url.searchParams.get("part")), {
       headers: {
         "content-type": "image/svg+xml; charset=utf-8",
         "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
