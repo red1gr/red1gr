@@ -1,5 +1,6 @@
 {
-  "name": "red1gr-card",
+  "name": "red1gr",
+  "workers_dev": true,
   "main": "worker/worker.js",
   "compatibility_date": "2026-12-01"
 }
