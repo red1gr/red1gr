@@ -1,6 +1,6 @@
 {
   "name": "red1gr",
   "workers_dev": true,
-  "main": "worker/worker.js",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01"
 }
