@@ -1,5 +1,6 @@
 const USER_ID = "146007196617015296";
 const BANNER = "https://raw.githubusercontent.com/red1gr/red1gr/main/assets/profile-v10.svg";
+const VIDEO_ID = "GDEaBvnzSfs";
 const FONT = "-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -73,8 +74,37 @@ function combine(banner, section) {
     .replace(/<\/svg>\s*$/, () => `${section}</svg>`);
 }
 
+// Animated preview of a YouTube video: slow zoom and a pulsing play button.
+async function videoCard() {
+  const base = `https://img.youtube.com/vi/${VIDEO_ID}`;
+  // Not every video has the HD thumbnail.
+  const art = (await albumArt(`${base}/maxresdefault.jpg`)) || (await albumArt(`${base}/hqdefault.jpg`));
+  if (!art) return new Response("Thumbnail unavailable", { status: 502 });
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="472" viewBox="0 0 840 472" role="img" aria-label="Watch the video on YouTube">
+<clipPath id="frame"><rect width="840" height="472" rx="6"/></clipPath>
+<g clip-path="url(#frame)">
+<rect width="840" height="472" fill="#000"/>
+<g transform="translate(420,236)"><g>
+<animateTransform attributeName="transform" type="scale" values="1;1.12;1" dur="14s" repeatCount="indefinite"/>
+<image x="-420" y="-236" width="840" height="472" preserveAspectRatio="xMidYMid slice" href="${art}"/>
+</g>
+<circle r="44" fill="none" stroke="#fff" stroke-width="3">
+<animate attributeName="r" values="44;74" dur="1.8s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values="0.8;0" dur="1.8s" repeatCount="indefinite"/>
+</circle>
+<circle r="44" fill="#000" fill-opacity="0.65"/>
+<path d="M-13 -20L23 0L-13 20Z" fill="#fff"/>
+</g>
+</g>
+</svg>`;
+  return new Response(svg, {
+    headers: { "content-type": "image/svg+xml; charset=utf-8", "cache-control": "public, max-age=3600" },
+  });
+}
+
 export default {
-  async fetch() {
+  async fetch(request) {
+    if (new URL(request.url).pathname === "/video") return videoCard();
     const banner = await fetch(BANNER);
     if (!banner.ok) return new Response("Banner unavailable", { status: 502 });
     let svg;
