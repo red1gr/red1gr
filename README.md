@@ -3,5 +3,5 @@
 </p>
 
 <p align="center">
-  <a href="https://youtu.be/GDEaBvnzSfs"><img src="https://red1gr.guerroujredouen2.workers.dev/video" alt="Watch the video on YouTube" width="100%"></a>
+  <a href="https://youtu.be/GDEaBvnzSfs"><img src="https://img.youtube.com/vi/GDEaBvnzSfs/mqdefault.jpg" alt="Watch the video on YouTube" width="100%"></a>
 </p>
